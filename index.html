@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182e27">
+  <meta name="description" content="Share your dining experience with Universal Kebabs & Biryani. Your feedback matters.">
+  <title>Share Your Experience | Universal Kebabs &amp; Biryani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23182e27'/%3E%3Ctext x='32' y='44' font-size='39' font-family='Georgia' font-weight='bold' text-anchor='middle' fill='%23e3c19a'%3EU%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --pine:#182e27; --pine-dark:#10241e; --pine-light:#294538;
+      --leaf:#7d9b80; --ivory:#faf9f5; --milk:#f1f2e9; --canvas:#e8ebe3;
+      --text:#1d3028; --sub:#748077; --border:#e1e5db; --gold:#e6cba3;
+      --clay:#b77b56; --star:#cd9a54;
+      color-scheme:light;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:var(--canvas)}
+    body{margin:0;min-height:100svh;background:radial-gradient(ellipse 70% 40% at 3% 100%,#d9e2d6 0,transparent 100%),#e8ebe3;color:var(--text);font:400 14px/1.65 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+    button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit}button,a{-webkit-tap-highlight-color:transparent}
+    button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b28e56;outline-offset:3px}
+    [hidden]{display:none!important}::selection{background:#dab989;color:var(--pine)}
+    .shell{max-width:1430px;min-height:100svh;margin:0 auto;padding:26px clamp(16px,3.5vw,56px) 20px;display:flex;flex-direction:column}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+    .identity{display:flex;align-items:center;gap:13px;min-width:0;text-decoration:none}
+    .identity-mark{width:46px;height:46px;border:1px solid #b7c6b5;background:var(--pine);border-radius:14px;display:grid;place-items:center;color:#eed1a9;font:400 29px/.9 'DM Serif Display',Georgia,serif;flex:none;padding-top:2px}
+    .identity-name{font:800 13px/1.28 'Manrope',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#24372e}
+    .identity-sub{font:700 9px/1.2 'Manrope',sans-serif;text-transform:uppercase;letter-spacing:.27em;color:#8a958d;margin-top:5px}
+    .topnote{display:flex;align-items:center;gap:12px;font:700 10px 'Manrope',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#687b6e;white-space:nowrap}
+    .topnote-dot{width:7px;height:7px;border-radius:50%;background:#a3ac80;box-shadow:0 0 0 5px #a3ac8029}
+    .main{flex:1;min-height:645px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);border:1px solid #dce1d7;background:var(--ivory);border-radius:28px;overflow:hidden;box-shadow:0 20px 64px #243a2c16,0 2px 6px #243a2c0a}
+    .editorial{min-width:0;position:relative;overflow:hidden;background:radial-gradient(ellipse 72% 52% at 85% 0%,#315245 0%,transparent 100%),linear-gradient(145deg,#193b2d,#10231d 88%);color:#f1f2e9;display:flex;flex-direction:column;padding:clamp(34px,4vw,62px);isolation:isolate}
+    .editorial::before{content:'';position:absolute;inset:15px;pointer-events:none;border:1px solid #f3e8d51b;border-radius:14px}
+    .editorial::after{content:'U';position:absolute;z-index:-1;top:50%;left:43%;transform:translate(-45%,-51%);font:400 clamp(360px,45vw,700px)/.8 'DM Serif Display',Georgia,serif;letter-spacing:-.09em;color:transparent;-webkit-text-stroke:1px #d5dcc31c;opacity:.8;pointer-events:none}
+    .editorial-top{display:flex;align-items:center;gap:13px;color:#d3b992;font:700 10px 'Manrope',sans-serif;letter-spacing:.2em;text-transform:uppercase}
+    .editorial-top .rule{width:42px;height:1px;background:#d5b99280}
+    .editorial-center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:55px 0 35px;position:relative;z-index:1}
+    .edition{border:1px solid #e9e8d34a;border-radius:100px;padding:8px 15px;color:#e4ddc7;font:600 10px 'Manrope',sans-serif;letter-spacing:.08em;margin-bottom:34px;background:#ffffff0a}
+    .editorial h2{font:400 clamp(57px,6.6vw,98px)/.95 'DM Serif Display',Georgia,serif;letter-spacing:-.044em;margin:0 0 28px;max-width:540px}
+    .editorial h2 em{font-weight:400;color:var(--gold)}
+    .editorial-desc{max-width:335px;margin:0;color:#b3c3b9;font-size:13px;line-height:1.95}
+    .editorial-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-top:1px solid #cad9cb2b;padding-top:19px;margin-top:auto;position:relative;z-index:1}
+    .editorial-bottom small{font:700 10px 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9c7b8}
+    .editorial-bottom b{display:block;margin-top:4px;color:#e6cfab;font:400 23px 'DM Serif Display',Georgia,serif}
+    .editorial-bottom .glyph{color:#bdc5b3;font:400 32px 'DM Serif Display',Georgia,serif;letter-spacing:.12em}
+    .panel{min-width:0;display:flex;align-items:center;justify-content:center;background:var(--ivory);padding:clamp(36px,5vw,76px) clamp(25px,5vw,78px);position:relative}
+    .panel::before{content:'';position:absolute;top:26px;right:32px;width:34px;height:34px;border-top:1px solid #c3cdbb;border-right:1px solid #c3cdbb;opacity:.8;pointer-events:none}
+    .panel-inner{width:100%;max-width:510px;margin:auto}
+    .screen{animation:appear .35s both}
+    @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .step{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;gap:16px}
+    .step-label{display:inline-flex;align-items:center;gap:10px;font:800 10px 'Manrope',sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#6e7e70}
+    .step-number{background:#e5eadf;border:1px solid #d6e1d2;border-radius:50%;display:grid;place-items:center;width:29px;height:29px;color:#47634e;font:800 10px 'Manrope',sans-serif;letter-spacing:0}
+    .step-progress{height:3px;width:70px;border-radius:10px;background:#e4e8df;overflow:hidden}
+    .step-progress span{display:block;height:100%;background:#a17c49;width:33%;border-radius:10px;transition:width .3s}
+    .heading{font:400 clamp(43px,4.7vw,69px)/1.02 'DM Serif Display',Georgia,serif;letter-spacing:-.028em;color:#243b2e;margin:0 0 21px}
+    .heading em{font-weight:400;color:#ab7954}
+    .intro{max-width:430px;color:#788279;font-size:13px;line-height:1.9;margin:0 0 36px}
+    .soft-rule{height:1px;width:100%;background:#e1e5da;margin:0 0 28px}
+    .question{font:800 12px 'Manrope',sans-serif;color:#294034;margin:0 0 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .question-note{font:500 11px 'DM Sans',sans-serif;color:#9aa299}
+    .stars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+    .star{height:79px;min-width:0;background:#f1f3ec;border:1px solid #dce3d7;border-radius:15px;color:#b4c0b3;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s;color-scheme:light}
+    .star-icon{width:31px;height:31px;display:block;fill:transparent;stroke:currentColor;stroke-width:1.8;transition:fill .18s,color .18s}
+    .star-index{font:800 10px 'Manrope',sans-serif;color:#9aa99b}
+    .star:hover,.star.lit{transform:translateY(-3px);background:#fcf2e4;border-color:#d6b585;box-shadow:0 7px 18px #785c3321;color:#bd8745}
+    .star:hover .star-icon,.star.lit .star-icon{fill:#d3a35e;stroke:#bd8745}
+    .star:active{transform:scale(.97)}
+    .rating-ends{display:flex;justify-content:space-between;gap:12px;margin-top:13px;color:#8b9a8c;font-size:11px}
+    .hint{display:flex;align-items:flex-start;gap:10px;color:#7e8d7f;font-size:11px;margin:29px 0 0;line-height:1.7}
+    .hint .hint-icon{width:17px;height:17px;flex:none;border:1px solid #b2c1ae;border-radius:50%;color:#617665;display:grid;place-items:center;font:700 10px 'Manrope',sans-serif;margin-top:1px}
+    .status{min-height:20px;color:#6b7d60;font-size:11px;margin-top:10px}
+    .public-link{display:inline-flex;gap:9px;align-items:center;font:800 11px 'Manrope',sans-serif;letter-spacing:.005em;text-decoration:none;color:#527258;margin-top:17px;border-bottom:1px solid #9caf9c;padding-bottom:5px;transition:color .16s,border-color .16s}
+    .public-link:hover{color:#9d6c46;border-color:#9d6c46}
+    .public-link svg{width:14px;height:14px}
+    .back{border:0;background:none;display:inline-flex;align-items:center;gap:8px;color:#68816d;font:800 11px 'Manrope',sans-serif;padding:4px 0;margin:0 0 23px}
+    .back:hover{color:#8c613f}
+    .selected-rating{display:inline-flex;align-items:center;gap:9px;background:#edf2e8;color:#526a54;padding:8px 13px;border:1px solid #dce7d5;border-radius:999px;font:700 11px 'Manrope',sans-serif;margin:0 0 20px}
+    .selected-rating span{color:#bb8a48;letter-spacing:.06em}
+    .field{margin-bottom:19px}
+    .field label{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font:800 11px 'Manrope',sans-serif;margin:0 0 9px;color:#304638}
+    .field label span{font:400 11px 'DM Sans',sans-serif;color:#89958b}
+    .field textarea,.field input{width:100%;background:#f4f6f0;border:1px solid #dce4d7;outline:none;border-radius:13px;padding:13px 15px;color:#2a4034;font-size:13px;line-height:1.55;transition:border-color .16s,box-shadow .16s}
+    .field textarea:focus,.field input:focus{border-color:#8baf90;box-shadow:0 0 0 4px #a4be9d2b}
+    .field textarea{min-height:124px;resize:vertical}
+    .field textarea::placeholder,.field input::placeholder{color:#a3ada2}
+    .field-foot{text-align:right;color:#9ca99c;font-size:10px;margin-top:4px}
+    .topic-label{font:800 11px 'Manrope',sans-serif;color:#304638;margin-bottom:10px}
+    .topics{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:23px}
+    .topic{background:#f5f6f0;border:1px solid #dce4d7;border-radius:999px;padding:8px 13px;font:700 10px 'Manrope',sans-serif;color:#718575;transition:background .16s,border-color .16s,color .16s}
+    .topic:hover,.topic.selected{color:#f5f4eb;background:#2e5140;border-color:#2e5140}
+    .button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;background:#1d3e2e;color:#fff9ec;border:1px solid #1d3e2e;border-radius:13px;padding:15px 19px;font:800 12px 'Manrope',sans-serif;transition:background .18s,transform .18s}
+    .button:hover{background:#315941}.button:active{transform:translateY(1px)}.button svg{width:17px;height:17px;flex:none}
+    .button.secondary{margin-top:10px;background:transparent;color:#294b37;border-color:#d3dfd0;justify-content:center}
+    .button.secondary:hover{background:#eef2e8}
+    .notice{font-size:10px;color:#94a194;margin:13px 0 0;line-height:1.6}
+    .message-preview{border:1px solid #dce4d7;border-radius:14px;background:#f1f4ed;padding:18px;color:#3b5742;font:500 12px/1.8 'DM Sans',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:190px;overflow:auto;margin-bottom:17px}
+    .footer{display:flex;align-items:center;justify-content:space-between;gap:15px;color:#8d9c8e;font:700 9px 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:19px 3px 0}
+    @media(max-width:900px){
+      .shell{padding:17px 16px 22px}.main{grid-template-columns:1fr;min-height:0}.editorial{min-height:270px;padding:33px 34px 30px}.editorial-center{padding:29px 0 17px}.editorial h2{font-size:clamp(45px,7vw,65px);margin:0 0 16px}.editorial-desc{font-size:12px}.editorial::after{font-size:460px;left:80%;top:60%}.editorial-bottom{display:none}.panel{padding:44px 37px 55px}.panel-inner{max-width:630px}.heading{font-size:clamp(43px,6vw,64px)}
+    }
+    @media(max-width:550px){
+      .shell{padding:12px 11px 20px}.topbar{margin:0 4px 15px}.identity-mark{width:38px;height:38px;font-size:24px;border-radius:10px}.identity-name{font-size:10px}.identity-sub{font-size:8px;letter-spacing:.16em}.topnote{display:none}.main{border-radius:18px}.editorial{min-height:230px;padding:25px 25px 22px}.editorial::before{inset:9px;border-radius:9px}.editorial-top{font-size:9px}.edition{margin-bottom:17px;font-size:9px;padding:6px 11px}.editorial-center{padding:29px 0 0}.editorial h2{font-size:clamp(42px,12vw,61px);margin:0 0 13px}.editorial-desc{max-width:280px;font-size:11px;line-height:1.65}.editorial::after{font-size:340px;left:80%;top:50%}.panel{padding:31px 23px 37px}.panel::before{display:none}.step{margin-bottom:26px}.heading{font-size:clamp(43px,11vw,58px);margin-bottom:15px}.intro{font-size:12px;margin-bottom:26px}.soft-rule{margin-bottom:24px}.question{margin-bottom:15px}.question-note{font-size:10px}.stars{gap:6px}.star{height:72px;border-radius:11px}.star-icon{width:27px;height:27px}.star-index{font-size:9px}.rating-ends{font-size:10px}.hint{margin-top:24px}.public-link{margin-top:14px}.footer{font-size:8px;padding:13px 5px 0}.footer span:last-child{display:none}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="identity" aria-label="Universal Kebabs and Biryani">
+        <div class="identity-mark" aria-hidden="true">U</div>
+        <div><div class="identity-name">Universal Kebabs &amp; Biryani</div><div class="identity-sub">Your neighbourhood table</div></div>
+      </div>
+      <div class="topnote"><span class="topnote-dot" aria-hidden="true"></span>Your opinion is important to us</div>
+    </header>
+    <main class="main">
+      <aside class="editorial" aria-label="A note from the restaurant">
+        <div class="editorial-top"><span class="rule" aria-hidden="true"></span>Made for the moments that matter</div>
+        <div class="editorial-center">
+          <div class="edition">A NOTE FROM OUR TABLE</div>
+          <h2>Good meals.<br><em>Better moments.</em></h2>
+          <p class="editorial-desc">Every visit has a story. Tell us yours — the little details help us make the next one even better.</p>
+        </div>
+        <div class="editorial-bottom"><div><small>Universal Kebabs &amp; Biryani</small><b>Made to be remembered.</b></div><span class="glyph" aria-hidden="true">✳</span></div>
+      </aside>
+      <section class="panel" aria-label="Share your experience">
+        <div class="panel-inner">
+          <div class="screen" id="ratingScreen">
+            <div class="step"><span class="step-label"><span class="step-number">01</span> Your experience</span><span class="step-progress" aria-hidden="true"><span></span></span></div>
+            <h1 class="heading">How was your<br><em>experience?</em></h1>
+            <p class="intro">Thanks for dining with us. We’d love to know how everything went at Universal Kebabs &amp; Biryani.</p>
+            <div class="soft-rule"></div>
+            <div class="question"><span>Rate your visit</span><span class="question-note">Select a star</span></div>
+            <div class="stars" role="group" aria-label="Rate your experience from 1 to 5 stars">
+              <button type="button" class="star" data-rating="1" aria-label="1 star — poor" aria-pressed="false"><svg class="star-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3.6 3.9 8 8.8 1.2-6.4 6.3 1.5 8.8-7.8-4.2-7.8 4.2 1.5-8.8-6.4-6.3 8.8-1.2z" stroke-linejoin="round"/></svg><span class="star-index">01</span></button>
+              <button type="button" class="star" data-rating="2" aria-label="2 stars — fair" aria-pressed="false"><svg class="star-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3.6 3.9 8 8.8 1.2-6.4 6.3 1.5 8.8-7.8-4.2-7.8 4.2 1.5-8.8-6.4-6.3 8.8-1.2z" stroke-linejoin="round"/></svg><span class="star-index">02</span></button>
+              <button type="button" class="star" data-rating="3" aria-label="3 stars — okay" aria-pressed="false"><svg class="star-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3.6 3.9 8 8.8 1.2-6.4 6.3 1.5 8.8-7.8-4.2-7.8 4.2 1.5-8.8-6.4-6.3 8.8-1.2z" stroke-linejoin="round"/></svg><span class="star-index">03</span></button>
+              <button type="button" class="star" data-rating="4" aria-label="4 stars — good" aria-pressed="false"><svg class="star-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3.6 3.9 8 8.8 1.2-6.4 6.3 1.5 8.8-7.8-4.2-7.8 4.2 1.5-8.8-6.4-6.3 8.8-1.2z" stroke-linejoin="round"/></svg><span class="star-index">04</span></button>
+              <button type="button" class="star" data-rating="5" aria-label="5 stars — excellent" aria-pressed="false"><svg class="star-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3.6 3.9 8 8.8 1.2-6.4 6.3 1.5 8.8-7.8-4.2-7.8 4.2 1.5-8.8-6.4-6.3 8.8-1.2z" stroke-linejoin="round"/></svg><span class="star-index">05</span></button>
+            </div>
+            <div class="rating-ends"><span>Could be better</span><span>Really enjoyed it</span></div>
+            <div class="hint"><span class="hint-icon" aria-hidden="true">i</span><span>We appreciate every review and every suggestion. Your feedback makes a difference.</span></div>
+            <div class="status" id="ratingStatus" role="status" aria-live="polite"></div>
+            <a class="public-link" data-public-review href="https://maps.app.goo.gl/UeXFcEGRRq7ZLNRV8?g_st=ac" rel="noopener noreferrer">Leave a public Google review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 17 10-10M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+
+          <div class="screen" id="privateScreen" hidden>
+            <button type="button" class="back" id="backToRating">← Change rating</button>
+            <div class="step"><span class="step-label"><span class="step-number">02</span> Private feedback</span><span class="step-progress" aria-hidden="true"><span style="width:66%"></span></span></div>
+            <div class="selected-rating">Your rating <span id="selectedStars" aria-hidden="true">★★★</span><strong id="selectedRating">3 / 5</strong></div>
+            <h1 class="heading">Help us make<br><em>it better.</em></h1>
+            <p class="intro">We’d appreciate a little more detail. Your note helps the team understand your experience.</p>
+            <form id="feedbackForm">
+              <div class="topic-label">What could be improved? <span style="font-weight:400;color:#9ba59b">(optional)</span></div>
+              <div class="topics" role="group" aria-label="Feedback topics">
+                <button class="topic" type="button" data-topic="Food quality" aria-pressed="false">Food quality</button>
+                <button class="topic" type="button" data-topic="Service" aria-pressed="false">Service</button>
+                <button class="topic" type="button" data-topic="Wait time" aria-pressed="false">Wait time</button>
+                <button class="topic" type="button" data-topic="Ambience" aria-pressed="false">Ambience</button>
+                <button class="topic" type="button" data-topic="Other" aria-pressed="false">Other</button>
+              </div>
+              <div class="field"><label for="message">Your message <span>Required</span></label><textarea id="message" maxlength="2000" required placeholder="Tell us a little about your visit…"></textarea><div class="field-foot" id="charCount">0 / 2000</div></div>
+              <div class="field"><label for="name">Your name <span>Optional</span></label><input id="name" type="text" autocomplete="name" maxlength="100" placeholder="How should we address you?"></div>
+              <button class="button" type="submit">Prepare my feedback <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <p class="notice">Your message is prepared on this device. It won't be sent until you share it.</p>
+              <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+            <a class="public-link" data-public-review href="https://maps.app.goo.gl/UeXFcEGRRq7ZLNRV8?g_st=ac" rel="noopener noreferrer">Or leave a public Google review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 17 10-10M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+
+          <div class="screen" id="shareScreen" hidden>
+            <button type="button" class="back" id="backToFeedback">← Edit feedback</button>
+            <div class="step"><span class="step-label"><span class="step-number">03</span> Ready to share</span><span class="step-progress" aria-hidden="true"><span style="width:100%"></span></span></div>
+            <h1 class="heading">Thanks for<br><em>telling us.</em></h1>
+            <p class="intro">Your message is ready. Share it with the restaurant using your preferred messaging app, or copy the text.</p>
+            <div class="message-preview" id="preparedMessage" role="region" aria-label="Your prepared message" tabindex="0"></div>
+            <button class="button" type="button" id="shareBtn">Share feedback <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V3m0 0L7 8m5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="button secondary" type="button" id="copyBtn">Copy message</button>
+            <p class="status" id="shareStatus" role="status" aria-live="polite"></p>
+            <p class="notice">Nothing is submitted automatically. Please complete sending the message through your chosen app.</p>
+            <a class="public-link" data-public-review href="https://maps.app.goo.gl/UeXFcEGRRq7ZLNRV8?g_st=ac" rel="noopener noreferrer">Or leave a public Google review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 17 10-10M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><span>© <span id="year"></span> Universal Kebabs &amp; Biryani</span><span>Made with care · Thank you for your visit</span></footer>
+  </div>
+  <script>
+    'use strict';
+    // Public review link (available to everyone, regardless of rating).
+    const SETTINGS = Object.freeze({ reviewURL:'https://maps.app.goo.gl/UeXFcEGRRq7ZLNRV8?g_st=ac' });
+    const screens = ['ratingScreen','privateScreen','shareScreen'].map(id=>document.getElementById(id));
+    const starButtons = Array.from(document.querySelectorAll('.star'));
+    const topics = Array.from(document.querySelectorAll('.topic'));
+    const messageInput = document.getElementById('message');
+    let rating = 0;
+    let preparedText = '';
+    let redirectTimer;
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('[data-public-review]').forEach(a=>a.href=SETTINGS.reviewURL);
+    function displayScreen(index){
+      clearTimeout(redirectTimer);
+      screens.forEach((screen,i)=>{screen.hidden = i!==index; if(i===index){screen.classList.remove('screen');void screen.offsetHeight;screen.classList.add('screen');}});
+      if(index>0){const back=screens[index].querySelector('.back');if(back)back.focus({preventScroll:true});}
+      if(window.scrollY>120)window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function lightStars(n){
+      starButtons.forEach(button=>{
+        const value=Number(button.dataset.rating);
+        button.classList.toggle('lit',value<=n);
+        button.setAttribute('aria-pressed',String(value===rating));
+      });
+    }
+    function selectRating(n){
+      rating=n;lightStars(n);
+      document.getElementById('ratingStatus').textContent='';
+      if(n>=4){
+        document.getElementById('ratingStatus').textContent='Opening the public review page…';
+        redirectTimer=setTimeout(()=>window.location.assign(SETTINGS.reviewURL),200);
+      }else{
+        document.getElementById('selectedStars').textContent='★'.repeat(n);
+        document.getElementById('selectedRating').textContent=n+' / 5';
+        displayScreen(1);
+      }
+    }
+    starButtons.forEach(btn=>{
+      const n=Number(btn.dataset.rating);
+      btn.addEventListener('click',()=>selectRating(n));
+      btn.addEventListener('mouseenter',()=>lightStars(n));
+      btn.addEventListener('focus',()=>lightStars(n));
+    });
+    const starsGroup=document.querySelector('.stars');
+    starsGroup.addEventListener('mouseleave',()=>lightStars(rating));
+    starsGroup.addEventListener('focusout',event=>{if(!starsGroup.contains(event.relatedTarget))lightStars(rating);});
+    document.getElementById('backToRating').addEventListener('click',()=>displayScreen(0));
+    document.getElementById('backToFeedback').addEventListener('click',()=>displayScreen(1));
+    topics.forEach(button=>button.addEventListener('click',()=>{
+      const active=button.classList.toggle('selected');button.setAttribute('aria-pressed',String(active));
+    }));
+    messageInput.addEventListener('input',()=>{
+      document.getElementById('charCount').textContent=messageInput.value.length+' / 2000';
+      document.getElementById('formStatus').textContent='';
+    });
+    document.getElementById('feedbackForm').addEventListener('submit',event=>{
+      event.preventDefault();if(!event.currentTarget.reportValidity())return;
+      const message=messageInput.value.trim();
+      if(!message){document.getElementById('formStatus').textContent='Please enter your feedback.';messageInput.focus();return;}
+      const chosenTopics=topics.filter(button=>button.classList.contains('selected')).map(button=>button.dataset.topic);
+      const name=document.getElementById('name').value.trim();
+      preparedText=`Universal Kebabs & Biryani — Private Feedback\nRating: ${rating}/5\n${chosenTopics.length?'About: '+chosenTopics.join(', ')+'\n':''}${name?'Name: '+name+'\n':''}Feedback: ${message}`;
+      document.getElementById('preparedMessage').textContent=preparedText;
+      document.getElementById('shareStatus').textContent='';
+      displayScreen(2);
+    });
+    document.getElementById('shareBtn').addEventListener('click',async()=>{
+      const status=document.getElementById('shareStatus');
+      if(!navigator.share){status.textContent='Sharing is unavailable on this device. Please use Copy message.';return;}
+      try{await navigator.share({title:'Universal Kebabs & Biryani feedback',text:preparedText});status.textContent='Sharing has finished. Please confirm your message was delivered.';}
+      catch(error){status.textContent=error.name==='AbortError'?'Sharing was cancelled.':'Unable to share. Please use Copy message.';}
+    });
+    document.getElementById('copyBtn').addEventListener('click',async()=>{
+      const status=document.getElementById('shareStatus');
+      try{
+        if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(preparedText);}
+        else{
+          const temp=document.createElement('textarea');temp.value=preparedText;temp.setAttribute('readonly','');temp.style.cssText='position:fixed;left:-9999px';document.body.appendChild(temp);temp.select();const ok=document.execCommand('copy');temp.remove();if(!ok)throw new Error('Clipboard blocked');
+        }
+        status.textContent='Copied to clipboard. Paste it into a message to send.';
+      }catch(error){status.textContent='Copy was blocked. You can select the message above and copy it manually.';}
+    });
+  </script>
+</body>
+</html>
